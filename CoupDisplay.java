@@ -28,8 +28,8 @@ import javax.swing.JDialog;
 
 public class CoupDisplay extends JFrame implements ActionListener {
 
-    private final int WIDTH = 600;
-    private final int HEIGHT = 650;
+    private final int WIDTH = 1000;
+    private final int HEIGHT = 800;
     private ImagePanel imagePanel;
     private JTextPane textArea;
     private JTextPane textArea2;
@@ -208,7 +208,7 @@ public class CoupDisplay extends JFrame implements ActionListener {
                 options,
                 options[0]);
 
-        JDialog dialog = pane.createDialog(this, "Virtual Pet");
+        JDialog dialog = pane.createDialog(this, "Coup");
         dialog.setLocation(getX() + getWidth() + 10, getY() + 40);
         dialog.setVisible(true);
 
@@ -233,7 +233,7 @@ public class CoupDisplay extends JFrame implements ActionListener {
                 options,
                 options[0]);
 
-        JDialog dialog = pane.createDialog(this, "Virtual Pet");
+        JDialog dialog = pane.createDialog(this, "Coup");
         dialog.setLocation(getX() + getWidth() + 10, getY() + 40);
         dialog.setVisible(true);
     }
