@@ -3,8 +3,20 @@ import javax.swing.*;
 public class CoupMain {
     Coup c = new Coup();
     public CoupMain(){
-        c.ContinueDialog("How do you do fellow countrymen?");
-        int choice = c.showChoiceDialog("English or spanish", "English", "Spanish");
+        this.waitABeat(1000);
+        c.ContinueDialog("In this game, you follow the escapades of one Finnias, as he tries to make it through his day eating food. \n You have 2 stats to keep track of, HP, and Saturation. \n If you HP reaches zero, you perish. If your saturation reaches zero, your HP begins to lower.");
+        this.waitABeat(1000);
+        int choice = c.showChoiceDialog("Good Morning! What to eat?", "Pizza", "Salad");
+    }
+
+
+ 
+    public void waitABeat(int ms) {
+        try {
+            Thread.sleep(ms); // milliseconds
+        } catch (Exception e) {
+
+        }
     }
 
  public String askForInput(String q) {

@@ -28,8 +28,8 @@ import javax.swing.JDialog;
 
 public class CoupDisplay extends JFrame implements ActionListener {
 
-    private final int WIDTH = 1000;
-    private final int HEIGHT = 800;
+    private final int WIDTH = 600;
+    private final int HEIGHT = 650;
     private ImagePanel imagePanel;
     private JTextPane textArea;
     private JTextPane textArea2;
@@ -43,7 +43,7 @@ public class CoupDisplay extends JFrame implements ActionListener {
     private static final String imageBase = "pet_images/";
 
     public static void main(String args[]) {
-        Coup newPet = new Coup();
+        Coup c = new Coup();
     }
 
     public CoupDisplay() {
@@ -197,6 +197,10 @@ public class CoupDisplay extends JFrame implements ActionListener {
         textArea.select(current.length(), (current.length() + message.length() + 1));
     }
 
+    public void setHP(int HP, int Sat) {
+        textArea2.setText("You have: " + HP + " HP, \n" + "You have: " + Sat + " Saturation.");
+    }
+
     // The following 2 methods are vibe-coded:
     public int showChoiceDialog(String question, String firstOption, String secondOption) {
         Object[] options = { firstOption, secondOption };
@@ -208,7 +212,7 @@ public class CoupDisplay extends JFrame implements ActionListener {
                 options,
                 options[0]);
 
-        JDialog dialog = pane.createDialog(this, "Coup");
+        JDialog dialog = pane.createDialog(this, "Virtual Pet");
         dialog.setLocation(getX() + getWidth() + 10, getY() + 40);
         dialog.setVisible(true);
 
@@ -233,7 +237,7 @@ public class CoupDisplay extends JFrame implements ActionListener {
                 options,
                 options[0]);
 
-        JDialog dialog = pane.createDialog(this, "Coup");
+        JDialog dialog = pane.createDialog(this, "Virtual Pet");
         dialog.setLocation(getX() + getWidth() + 10, getY() + 40);
         dialog.setVisible(true);
     }

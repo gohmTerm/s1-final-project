@@ -13,6 +13,7 @@ public class Coup{
     private ArrayList<String> draw = new ArrayList<>(Arrays.asList("duk", "duk", "duk", "ass", "ass", "ass", "amb", "amb", "amb", "cap", "cap", "cap", "con", "con", "con"));
 
     public Coup(){
+        view = new CoupDisplay();
         ArrayList<String> hand = new ArrayList<>();
         String c = draw.get(r.nextInt(draw.size()));
         hand.add(c);
@@ -115,9 +116,5 @@ public class Coup{
         view.showContinueDialog(msg);
     }
     
-    public static void main(String[] args) {
-        Coup p = new Coup();
-        System.out.println(p.testcheck());
-    }
 
 }
