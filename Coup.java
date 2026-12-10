@@ -14,6 +14,7 @@ public class Coup{
 
     public Coup(){
         view = new CoupDisplay();
+        view.setImage("duk");
         ArrayList<String> hand = new ArrayList<>();
         String c = draw.get(r.nextInt(draw.size()));
         hand.add(c);

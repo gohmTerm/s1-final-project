@@ -40,7 +40,7 @@ public class CoupDisplay extends JFrame implements ActionListener {
     private ArrayList<Image> pics;
     private Timer timer;
 
-    private static final String imageBase = "pet_images/";
+    private static final String imageBase = "images/";
 
     public static void main(String args[]) {
         Coup c = new Coup();
@@ -181,10 +181,10 @@ public class CoupDisplay extends JFrame implements ActionListener {
         // System.err.println(pics.size());
     }
 
-    public void getImages(final String mood) {
+    public void getImages(final String role) {
 
         for (int i = 0; i < files.length; i++) {
-            if (files[i].startsWith("pet_" + mood)) {
+            if (files[i].startsWith("card_" + role)) {
                 pics.add(allPics[i]);
             }
         }
@@ -212,7 +212,7 @@ public class CoupDisplay extends JFrame implements ActionListener {
                 options,
                 options[0]);
 
-        JDialog dialog = pane.createDialog(this, "Virtual Pet");
+        JDialog dialog = pane.createDialog(this, "Coup: The Card Game");
         dialog.setLocation(getX() + getWidth() + 10, getY() + 40);
         dialog.setVisible(true);
 
@@ -237,7 +237,7 @@ public class CoupDisplay extends JFrame implements ActionListener {
                 options,
                 options[0]);
 
-        JDialog dialog = pane.createDialog(this, "Virtual Pet");
+        JDialog dialog = pane.createDialog(this, "Coup: The Card Game");
         dialog.setLocation(getX() + getWidth() + 10, getY() + 40);
         dialog.setVisible(true);
     }
