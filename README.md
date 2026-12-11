@@ -41,3 +41,4 @@ Issues that still need to be workshopped:
         i. CPU card amount, but only the back. 
     b. Explanation of the game
     c. coins of the player and CPU
+6. Actually I don't even know if the variables I'm using are going to carry over to main but we ball

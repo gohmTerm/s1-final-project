@@ -12,6 +12,7 @@ public class Coup{
     int PrevDec = 0;
     ArrayList<String> CPUhand = new ArrayList<>();
     ArrayList<String> Phand = new ArrayList<>();
+    ArrayList<String> Beauracracy = new ArrayList<>();
     
     private ArrayList<String> draw = new ArrayList<>(Arrays.asList("duk", "duk", "duk", "ass", "ass", "ass", "amb", "amb", "amb", "cap", "cap", "cap", "con", "con", "con"));
     
@@ -73,10 +74,17 @@ public class Coup{
     }
     
     public void ass(){
-        if(PTurn = true)
-            CPUhand.remove(r.nextInt(1));
-        else
-            Phand.remove(r.nextInt(1));
+        int c = r.nextInt(1);
+        if(PTurn = true){
+            Beauracracy.set(0, CPUhand.get(c));
+            draw.add(CPUhand.get(c));
+            CPUhand.remove(c);
+        }else{
+            Beauracracy.set(0, Phand.get(c));
+            draw.add(Phand.get(c));
+            Phand.remove(c);
+        }
+
         PrevDec = 5;
     }
 
@@ -86,42 +94,72 @@ public class Coup{
             if(Phand.size()==4){
                 Phand.remove(0);
                 Phand.remove(0);
-            }
-            else
+            }else
                 Phand.remove(0);
             System.out.println(Phand);
-        }
-        else
+        }else
             drawingHand(CPUhand);
             if(CPUhand.size()==4){
                 CPUhand.remove(0);
                 CPUhand.remove(0);
-            }
-            else
+            }else
                 CPUhand.remove(0);
         PrevDec = 6;
     }
 
     public void cap(){
         if(PTurn = true){
-            if(CPUcoins == 1){
-                Pcoins++;
-                CPUcoins--;
+            if(CPUcoins <= 1){
+                Pcoins = Pcoins + CPUcoins;
+                CPUcoins = 0;
+            }else{
+                Pcoins = Pcoins + 2;
+                CPUcoins = CPUcoins - 2;
             }
-            Pcoins = Pcoins + 2;
-            CPUcoins = CPUcoins - 2;
-    }
-        else
-            if(Pcoins == 1){
-                Pcoins--;
-                CPUcoins++;
+
+        }else{
+            if(Pcoins <= 1){
+                CPUcoins = CPUcoins + Pcoins;
+                Pcoins = 0;
+            }else{
+                CPUcoins = CPUcoins + 2;
+                Pcoins = Pcoins - 2;
             }
-            CPUcoins = CPUcoins + 2;
-            Pcoins = Pcoins - 2;
+            }
         PrevDec = 7;
-    }
+}
 
     public void block(){
+        if(PrevDec == 2){
+            if(PTurn = true){
+                CPUcoins = CPUcoins - 2;
+            }else{
+                Pcoins = Pcoins - 2;
+            }
+        }else if(PrevDec == 7){
+            if(PTurn = true){
+                if(CPUcoins <= 1){
+                    Pcoins = Pcoins + CPUcoins;
+                    CPUcoins = 0;
+                }else{
+                    Pcoins = Pcoins + 2;
+                    CPUcoins = CPUcoins - 2;
+                }
+            }else
+                if(Pcoins <= 1){
+                    CPUcoins = CPUcoins + Pcoins;
+                    Pcoins = 0;
+                }else{
+                    CPUcoins = CPUcoins + 2;
+                    Pcoins = Pcoins - 2;
+                }
+        }else if(PrevDec == 5){
+            if(PTurn = true){
+
+            }else{
+                
+            }
+        }
 
     }
 
@@ -131,7 +169,7 @@ public class Coup{
         return view.showChoiceDialog(question, firstOption, secondOption);
     }
 
-    public void check(){
+    public void CallBluff(){
     }
         
 
