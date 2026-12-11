@@ -6,23 +6,34 @@ public class Coup{
 
     CoupDisplay view;
     Random r = new Random();
-    int Pcoins = 0;
-    int CPUcoins = 0;
+    int Pcoins = 2;
+    int CPUcoins = 2;
     boolean PTurn = true;
+    int PrevDec = 0;
+    ArrayList<String> CPUhand = new ArrayList<>();
+    ArrayList<String> Phand = new ArrayList<>();
     
     private ArrayList<String> draw = new ArrayList<>(Arrays.asList("duk", "duk", "duk", "ass", "ass", "ass", "amb", "amb", "amb", "cap", "cap", "cap", "con", "con", "con"));
+    
 
     public Coup(){
         view = new CoupDisplay();
         view.setImage("duk");
-        ArrayList<String> hand = new ArrayList<>();
+        CPUhand = drawingHand(CPUhand);
+        Phand = drawingHand(Phand);
+        System.out.println(Phand);
+        System.out.println(CPUhand);
+        System.out.println(draw);
+    }
+
+    public ArrayList drawingHand(ArrayList drawer){
         String c = draw.get(r.nextInt(draw.size()));
-        hand.add(c);
+        drawer.add(c);
         draw.remove(c);
         c = draw.get(r.nextInt(draw.size()));
-        hand.add(c);
+        drawer.add(c);
         draw.remove(c);
-        System.out.println(hand);
+        return drawer;
     }
 
     public ArrayList testcheck(){
@@ -34,6 +45,7 @@ public class Coup{
             Pcoins++;
         else
             CPUcoins++;
+        PrevDec = 1;
     }
 
     public void aid(){
@@ -41,6 +53,7 @@ public class Coup{
             Pcoins = Pcoins + 2;
         else
             CPUcoins = CPUcoins + 2;
+        PrevDec = 2;
     }
 
     public void coupAct(){
@@ -48,6 +61,7 @@ public class Coup{
             Pcoins = Pcoins - 7;
         else
             CPUcoins = CPUcoins - 2;
+        PrevDec = 3;
     }
 
     public void duke(){
@@ -55,14 +69,37 @@ public class Coup{
             Pcoins = Pcoins + 3;
         else
             CPUcoins = CPUcoins + 3;
+        PrevDec = 4;
     }
     
     public void ass(){
-
+        if(PTurn = true)
+            CPUhand.remove(r.nextInt(1));
+        else
+            Phand.remove(r.nextInt(1));
+        PrevDec = 5;
     }
 
     public void amb(){
-        
+        if(PTurn = true){
+            drawingHand(Phand);
+            if(Phand.size()==4){
+                Phand.remove(0);
+                Phand.remove(0);
+            }
+            else
+                Phand.remove(0);
+            System.out.println(Phand);
+        }
+        else
+            drawingHand(CPUhand);
+            if(CPUhand.size()==4){
+                CPUhand.remove(0);
+                CPUhand.remove(0);
+            }
+            else
+                CPUhand.remove(0);
+        PrevDec = 6;
     }
 
     public void cap(){
@@ -81,6 +118,7 @@ public class Coup{
             }
             CPUcoins = CPUcoins + 2;
             Pcoins = Pcoins - 2;
+        PrevDec = 7;
     }
 
     public void block(){
@@ -97,7 +135,11 @@ public class Coup{
     }
         
 
-    public void victory(){
+    public boolean end(){
+        if(Phand.size()==0 || CPUhand.size()==0)
+            return true;
+        else
+            return false;
     }
 
         
@@ -118,4 +160,10 @@ public class Coup{
     }
     
 
+
+    public static void main(String[] args) {
+        Coup p = new Coup();
+        p.amb();
+
+    }
 }

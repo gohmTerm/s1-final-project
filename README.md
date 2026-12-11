@@ -28,3 +28,16 @@ Each object needs a coins value
 
 
 
+Each decision must be associated with some value(like an int). When a player/cpu wants to block an action, the action had to have happened and then properly reversed by checking what the value was. However, the target of a block must also have the decision of calling a bluff on the ability to block an action, in which case the action goes through if the call was right and doesn't if the call was wrong. Block and Call must therefore be separate methods that are chosen on different levels of the decision tree. 
+
+Issues that still need to be workshopped:
+1. Block
+2. CallBluff
+3. Decision Tree(inMain)
+    a. Dialogue/flavor text
+4. Iterating the tree
+5. Display
+    a. Card portraits
+        i. CPU card amount, but only the back. 
+    b. Explanation of the game
+    c. coins of the player and CPU
