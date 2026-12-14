@@ -10,7 +10,7 @@ Character       Action          Effect                                          
                 Coup	        Pay 7 coins to force a player to lose a character card	
 Duke	        Tax	            Take 3 coins	                                                    Block foreign aid
 Assassin	    Assassinate	    Pay 3 coins to force a player to lose a character card	
-Ambassador	    Exchange	    Take two cards and return two cards to Court Deck	                
+Ambassador	    Exchange	    Take two cards and return two cards to Court Deck	                (Normally blocks stealing but it would break my code to do)
 Captain	        Steal	        Take two coins from another player	                                Block stealing
 Contessa			                                                                                Block assassination
 

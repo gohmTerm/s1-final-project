@@ -157,7 +157,7 @@ public class Coup{
             }
 }
 
-    public boolean CallBluff(String suspect, boolean CardOrAct){
+    public boolean CallBluff(String suspect, boolean CardOrAct, String Who){
         if(CardOrAct = false){
             if(suspect == "aid"){
                 suspect = "duk";
@@ -171,7 +171,7 @@ public class Coup{
                 }
             }
         }
-        if(PTurn){
+        if(Who == "player"){
             for(int i = 0; i != Phand.size()+1; i++){
                 if(Phand.get(i) == suspect){
                     return true;
