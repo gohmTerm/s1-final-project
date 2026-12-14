@@ -227,6 +227,46 @@ public class CoupDisplay extends JFrame implements ActionListener {
         return -1;
     }
 
+        public int showChoiceDialog7(String question, String firstOption, String secondOption, String thirdOption, String fourthOption, String fifthOption, String sixthOption, String seventhOption) {
+        Object[] options = { firstOption, secondOption, thirdOption, fourthOption, fifthOption, sixthOption, seventhOption };
+        JOptionPane pane = new JOptionPane(
+                question,
+                JOptionPane.QUESTION_MESSAGE,
+                JOptionPane.DEFAULT_OPTION,
+                null,
+                options,
+                options[0]);
+
+        JDialog dialog = pane.createDialog(this, "Coup: The Card Game");
+        dialog.setLocation(getX() + getWidth() + 10, getY() + 40);
+        dialog.setVisible(true);
+
+        Object choice = pane.getValue();
+        if (firstOption.equals(choice)) {
+            System.out.println(firstOption);
+            return 0;
+        } else if (secondOption.equals(choice)) {
+            System.out.println(secondOption);
+            return 1;
+        } else if (thirdOption.equals(choice)) {
+            System.out.println(thirdOption);
+            return 2;
+        }else if (fourthOption.equals(choice)) {
+            System.out.println(fourthOption);
+            return 3;
+        }else if (fifthOption.equals(choice)) {
+            System.out.println(fifthOption);
+            return 4;
+        }else if (sixthOption.equals(choice)) {
+            System.out.println(sixthOption);
+            return 5;
+        }else if (seventhOption.equals(choice)) {
+            System.out.println(seventhOption);
+            return 6;
+        }
+        return -1;
+    }
+
     public void showContinueDialog(String question) {
         Object[] options = { "Continue" };
         JOptionPane pane = new JOptionPane(
