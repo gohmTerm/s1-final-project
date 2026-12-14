@@ -11,7 +11,7 @@ public class Coup{
     boolean PTurn = true;
     ArrayList<String> CPUhand = new ArrayList<>();
     ArrayList<String> Phand = new ArrayList<>();
-    ArrayList<String> History = new ArrayList<>();
+    ArrayList<String> Bureaucracy = new ArrayList<>();
 
     
     public ArrayList<String> draw = new ArrayList<>(Arrays.asList("duk", "duk", "duk", "ass", "ass", "ass", "amb", "amb", "amb", "cap", "cap", "cap", "con", "con", "con"));
@@ -40,27 +40,27 @@ public class Coup{
     //Allows for pause before action initates but after action is chosen. This gives a turn for either the cpu or player to choose wheter to block
     public String alert(int identity){
         if(identity == 2){
-            History.add("aid");
+            Bureaucracy.add("aid");
             return "aid";
         }
         else if(identity == 4){
-            History.add("duk");
+            Bureaucracy.add("duk");
             return "duk";
         }
         else if(identity == 5){
-            History.add("ass");
+            Bureaucracy.add("ass");
             return "ass";
         }
         else if(identity == 6){
-            History.add("amb");
+            Bureaucracy.add("amb");
             return "amb";
         }
         else if(identity == 7){
-            History.add("cap");
+            Bureaucracy.add("cap");
             return "cap";
         }
         else if(identity == 8){
-            History.add("block");
+            Bureaucracy.add("block");
             return "block";
         }
         else 
@@ -163,10 +163,10 @@ public class Coup{
                 suspect = "duk";
             }
             if(suspect == "block"){
-                if(History.get(History.size()-1) == "ass"){
+                if(Bureaucracy.get(Bureaucracy.size()-1) == "ass"){
                     suspect = "con";
                 }
-                else if(History.get(History.size()-1) == "cap"){
+                else if(Bureaucracy.get(Bureaucracy.size()-1) == "cap"){
                     suspect = "cap";
                 }
             }
@@ -254,7 +254,7 @@ public class Coup{
     public static void main(String[] args) {
         Coup p = new Coup();
         System.out.println(p.PTurn);
-        //p.PTurn = false;
+        //p. = false;
         p.CallFail();
         System.out.println(p.Phand);
         System.out.println(p.CPUcoins);

@@ -17,6 +17,9 @@ public class CoupMain {
                 }else if(choice == 1){
                     c.SetMSG("Awaiting opponent response.");
                     c.alert(2);
+                    if(c.r.nextBoolean()){
+                        c.alert(8);
+                    }
                 }else if(choice == 2){
                     if(c.Pcoins < 7){
                         c.ContinueDialog("You don't have enough coins! You need 7 in total!");
@@ -37,8 +40,7 @@ public class CoupMain {
                     }else{
                         c.duke();
                         c.SetMSG("You gain 3 coins");
-                    }
-                        
+                    }   
                 }else if(choice == 4){
                     c.SetMSG("Ass");
                 }else if(choice == 5){
