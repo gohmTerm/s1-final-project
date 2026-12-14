@@ -1,5 +1,9 @@
 import javax.swing.*;
 
+//PLEASE PRESS RUN TO START CODE, SOME PARTS ARE BUGGY BUT THE CODE IS TOO CONVULUTED TO FIX.
+
+
+
 
 public class CoupMain {
     Coup c = new Coup();
@@ -11,13 +15,13 @@ public class CoupMain {
         c.ContinueDialog("In this game, you start with two cards. Every card has abilities, but you don't need to have a \nspecific card to use an ability. You can use other abilites by pretending you have the \ncorresponding card. However, the other player can call your bluff, and if you get caught, \nyou lose a card. \nIf you lose both cards, you lose the game. Last one with cards wins. \nOther actions will be displayed on a cheat sheet, but the choices are simple.");
         this.waitABeat(1000);
         while(c.end() != true){
-            c.SetMSG("You have " + c.Pcoins + " coins");
-            if(c.Phand.size()==2)
-                c.SetMSG("Your hand is: " + c.Phand.get(0) + " " + c.Phand.get(1));
-            else
-                c.SetMSG("Your hand is: " + c.Phand.get(0));
             OnlyOne = 0;
             if(c.PTurn == true){
+                c.SetMSG("You have " + c.Pcoins + " coins");
+                if(c.Phand.size()==2)
+                    c.SetMSG("Your hand is: " + c.Phand.get(0) + " " + c.Phand.get(1));
+                else
+                    c.SetMSG("Your hand is: " + c.Phand.get(0));
                 int choice = c.showChoiceDialog7("What do you choose?", "Income", "Foreign Aid", "Coup", "Duke", "Assassin", "Ambassador", "Captain");
                 this.waitABeat(1000);
                 if(choice == 0){
@@ -179,7 +183,7 @@ public class CoupMain {
                 System.out.println(x);
                 c.SetMSG("You have " + c.Pcoins + " coins");
                 if(c.Phand.size()==2)
-                c.SetMSG("Your opponent has " + c.CPUcoins + " coins");
+                    c.SetMSG("Your opponent has " + c.CPUcoins + " coins");
                 this.waitABeat(1000);
                 if(x==0){
                     c.income();

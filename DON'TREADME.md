@@ -1,4 +1,6 @@
 # s1-final-project
+Planning document for Benjamin Chen
+
 
 I want to make Coup, the card game as my final project. 
 
