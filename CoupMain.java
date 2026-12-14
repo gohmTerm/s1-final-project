@@ -22,6 +22,7 @@ public class CoupMain {
                 this.waitABeat(1000);
                 if(choice == 0){
                     c.SetMSG("You gain 1 coin.");
+                    c.income();
                 }else if(choice == 1){
                     c.SetMSG("Awaiting opponent response.");
                     c.alert(2);
@@ -99,7 +100,7 @@ public class CoupMain {
                             c.view.setImage("con");
                             if(choice2 == 0){
                                 c.SetMSG("Assassin was canceled by Contessa.");
-                            }else if(choice==1){
+                            }else if(choice2==1){
                                 if(c.CallBluff("block", true, "CPU")){
                                     c.SelfPunish();
                                     c.SetMSG("They did have a Contessa, you lose a card.");
@@ -154,7 +155,7 @@ public class CoupMain {
                         int choice3 = c.showChoiceDialog("Opponent says 'I have a Captain to block your Captain'. Trust them?", "Trust", "Call Bluff");
                         if(choice3 == 0){
                             c.SetMSG("Your Captain was canceled by their Captain.");
-                        }else if(choice==1){
+                        }else if(choice3==1){
                             if(c.CallBluff("block", true, "CPU")){
                                 c.SelfPunish();
                                 c.SetMSG("They did have a Captain, you lose a card.");
@@ -174,12 +175,10 @@ public class CoupMain {
                 }else
                     c.PTurn = false;
             }else{
-                int x = c.r.nextInt(7);
+                int x = 0;
+                System.out.println(x);
                 c.SetMSG("You have " + c.Pcoins + " coins");
                 if(c.Phand.size()==2)
-                    c.SetMSG("Your hand is: " + c.Phand.get(0) + " " + c.Phand.get(1));
-                else
-                    c.SetMSG("Your hand is: " + c.Phand.get(0));
                 c.SetMSG("Your opponent has " + c.CPUcoins + " coins");
                 this.waitABeat(1000);
                 if(x==0){
@@ -207,7 +206,7 @@ public class CoupMain {
                     }
                     c.aid();
                 }else if(x==2){
-                    if(c.Pcoins < 7){
+                    if(c.CPUcoins < 7){
                         screwup = true;
                     }else{
                         c.coupAct();
@@ -273,7 +272,9 @@ public class CoupMain {
                         }
                     }
                 }else if(x==5){
+                    
                     c.alert(6);
+                    System.out.println("one");
                     int choice8 = c.showChoiceDialog("Your opponent is attempting to mulligan with an Ambassador, will you call their bluff?", "Yes", "No, that's mean :(");
                     c.view.setImage("amb");
                     if(choice8 == 0){
@@ -333,9 +334,9 @@ public class CoupMain {
                     c.PTurn = true;
                 }
             }
-            if(c.Phand.size()==0){
+            if(c.CPUhand.size()==0){
                 c.ContinueDialog("YOU WON!!! Good Job!");
-            }else{
+            }else if(c.Phand.size()==0){
                 c.ContinueDialog("You Lost... Better luck next time!");
             }
         }
