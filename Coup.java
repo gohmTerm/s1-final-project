@@ -22,9 +22,6 @@ public class Coup{
         view.setImage("duk");
         CPUhand = drawingHand(CPUhand);
         Phand = drawingHand(Phand);
-        System.out.println(Phand);
-        System.out.println(CPUhand);
-        System.out.println(draw);
     }
 
     public ArrayList drawingHand(ArrayList drawer){
@@ -252,13 +249,6 @@ public class Coup{
 
 
     public static void main(String[] args) {
-        Coup p = new Coup();
-        System.out.println(p.PTurn);
-        //p. = false;
-        p.OppPunish();
-        System.out.println(p.Phand);
-        System.out.println(p.CPUcoins);
-        System.out.println(p.CPUhand);
 
 
     }

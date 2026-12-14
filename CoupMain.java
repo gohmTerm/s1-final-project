@@ -11,9 +11,8 @@ public class CoupMain {
         c.ContinueDialog("In this game, you start with two cards. Every card has abilities, but you don't need to have a \nspecific card to use an ability. You can use other abilites by pretending you have the \ncorresponding card. However, the other player can call your bluff, and if you get caught, \nyou lose a card. \nIf you lose both cards, you lose the game. Last one with cards wins. \nOther actions will be displayed on a cheat sheet, but the choices are simple.");
         this.waitABeat(1000);
         while(c.end() != true){
-            c.SetMSG("You have" + c.Pcoins + "coins");
-            c.SetMSG("Your hand is:" + c.Phand.get(0) + " " + c.Phand.get(1));
-            c.SetMSG("Your opponent has" + c.CPUcoins + "coins");
+            c.SetMSG("You have " + c.Pcoins + " coins");
+            c.SetMSG("Your hand is: " + c.Phand.get(0) + " " + c.Phand.get(1));
             OnlyOne = 0;
             if(c.PTurn == true){
                 int choice = c.showChoiceDialog7("What do you choose?", "Income", "Foreign Aid", "Coup", "Duke", "Assassin", "Ambassador", "Captain");
@@ -25,6 +24,7 @@ public class CoupMain {
                     if(c.r.nextBoolean()){
                         c.alert(8);
                         int choice1 = c.showChoiceDialog("Opponent says 'I have a duke to block your aid'. Trust them?", "Trust", "Call Bluff");
+                        c.view.setImage("duk");
                         if(choice1 == 0){
                             c.SetMSG("Aid was canceled by duke");
                         }else if(choice1==1){
@@ -54,6 +54,7 @@ public class CoupMain {
                     c.SetMSG("Awaiting opponent response.");
                     c.alert(4);
                     if(c.r.nextBoolean()){
+                        c.view.setImage("duk");
                         c.ContinueDialog("Opponent says 'I believe you are bluffing about having a Duke'.");
                         if(c.CallBluff("duk", true, "player")){
                             c.OppPunish();
@@ -73,6 +74,7 @@ public class CoupMain {
                         c.ContinueDialog("You don't have enough coins! You need 3 in total!");
                         screwup = true;
                    }else{
+                        c.view.setImage("ass");
                         c.SetMSG("Awaiting opponent response.");
                         c.alert(5);
                         if(c.r.nextBoolean()){
@@ -90,6 +92,7 @@ public class CoupMain {
                         }else if(c.r.nextBoolean() && OnlyOne == 0){
                             c.alert(8);
                             int choice2 = c.showChoiceDialog("Opponent says 'I have a contessa to block your assassin'. Trust them?", "Trust", "Call Bluff");
+                            c.view.setImage("con");
                             if(choice2 == 0){
                                 c.SetMSG("Assassin was canceled by Contessa.");
                             }else if(choice==1){
@@ -108,6 +111,7 @@ public class CoupMain {
                         }   
                    }
                 }else if(choice == 5){
+                    c.view.setImage("amb");
                     c.SetMSG("Awaiting opponent response.");
                     c.alert(6);
                     if(c.r.nextBoolean()){
@@ -122,10 +126,11 @@ public class CoupMain {
                             c.SetMSG("They successfully called your bluff, taking out a card.");
                         }
                     }else{
-                        c.duke();
+                        c.amb();
                         c.SetMSG("You successfully switch out your hand.");
                     }   
                 }else if(choice == 6){
+                    c.view.setImage("cap");
                     c.SetMSG("Awaiting opponent response.");
                     c.alert(7);
                     if(c.r.nextBoolean()){
@@ -166,16 +171,16 @@ public class CoupMain {
                     c.PTurn = false;
             }else{
                 int x = c.r.nextInt(7);
-                c.SetMSG("You have" + c.Pcoins + "coins");
-                c.SetMSG("Your hand is:" + c.Phand.get(0) + " " + c.Phand.get(1));
-                c.SetMSG("Your opponent has" + c.CPUcoins + "coins");
-                c.SetMSG("Your opponent has" + c.CPUhand.size() + "cards");
+                c.SetMSG("You have " + c.Pcoins + " coins");
+                c.SetMSG("Your hand is: " + c.Phand.get(0) + " " + c.Phand.get(1));
+                c.SetMSG("Your opponent has " + c.CPUcoins + " coins");
                 if(x==0){
                     c.income();
                 }else if(x==1){
                     c.alert(2);
                     int choice4 = c.showChoiceDialog("Your opponent is attempting to obtain foreign aid, will you block them?", "Yes", "No, that's mean :(");
                     if(choice4 == 0){
+                        c.view.setImage("duk");
                         c.SetMSG("Awaiting opponent resposne.");
                         c.alert(8);
                         if(c.r.nextBoolean()){
@@ -202,6 +207,7 @@ public class CoupMain {
                     }
                 }else if(x==3){
                     c.alert(4);
+                    c.view.setImage("duk");
                     int choice5 = c.showChoiceDialog("Your opponent is attempting to gain taxes with their Duke, will you call their bluff?", "Yes", "No, that's mean :(");
                     if(choice5 == 0){
                         if(c.CallBluff("duk", true, "CPU")){
@@ -218,6 +224,7 @@ public class CoupMain {
                         c.SetMSG("They gain 3 coins.");
                     }
                 }else if(x==4){
+                    c.view.setImage("ass");
                     c.alert(5);
                     if(c.Pcoins < 3){
                         screwup = true;
@@ -236,6 +243,7 @@ public class CoupMain {
                         }else if(choice6 == 1){
                             int choice7 = c.showChoiceDialog("Then, will you block the assassination?", "Yes", "No");
                             if(choice7 == 0){
+                                c.view.setImage("con");
                                 if(c.r.nextBoolean()){
                                     c.ContinueDialog("I believe you're bluffing about having a Contessa!");
                                     if (c.CallBluff("con", true, "player")) {
@@ -259,6 +267,7 @@ public class CoupMain {
                 }else if(x==5){
                     c.alert(6);
                     int choice8 = c.showChoiceDialog("Your opponent is attempting to mulligan with an Ambassador, will you call their bluff?", "Yes", "No, that's mean :(");
+                    c.view.setImage("amb");
                     if(choice8 == 0){
                         if(c.CallBluff("amb", true, "CPU")){
                             c.OppPunish();
@@ -275,7 +284,7 @@ public class CoupMain {
                     }
                 }else if(x==6){
                     c.alert(7);
-                    c.cap();
+                    c.view.setImage("cap");
                     int choice9 = c.showChoiceDialog("Your opponent is attempting to smuggle 2 of your coins with a Captain, will you call their bluff?", "Yes", "No");
                     if(choice9 == 0){
                         if(c.CallBluff("cap", true, "CPU")){
@@ -302,7 +311,7 @@ public class CoupMain {
                                     c.SetMSG("They smuggle 2 of your coins.");
                                 }
                             }else{
-                                //nothing
+                                //nothing because i said so jk i just didn't want an empty space this interaction makes it so nothing occurs here
                             }
                         }else if(choice10 == 1){
                             c.cap();

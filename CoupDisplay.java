@@ -28,8 +28,8 @@ import javax.swing.JDialog;
 
 public class CoupDisplay extends JFrame implements ActionListener {
 
-    private final int WIDTH = 600;
-    private final int HEIGHT = 650;
+    private final int WIDTH = 1000;
+    private final int HEIGHT = 950;
     private ImagePanel imagePanel;
     private JTextPane textArea;
     private JTextPane textArea2;
@@ -84,8 +84,8 @@ public class CoupDisplay extends JFrame implements ActionListener {
         contentPane.setBackground(Color.white);
 
         imagePanel = new ImagePanel();
-        int width = 250;
-        int height = 250;
+        int width = 270;
+        int height = 350;
         imagePanel.setPreferredSize(new Dimension(width, height));
         imagePanel.setMinimumSize(new Dimension(width, height));
         imagePanel.setBorder(BorderFactory.createLineBorder(Color.black, 2));
