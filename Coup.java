@@ -19,7 +19,7 @@ public class Coup{
 
     public Coup(){
         view = new CoupDisplay();
-        view.setImage("duk");
+        view.setImage("coup");
         CPUhand = drawingHand(CPUhand);
         Phand = drawingHand(Phand);
     }

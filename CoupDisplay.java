@@ -28,7 +28,7 @@ import javax.swing.JDialog;
 
 public class CoupDisplay extends JFrame implements ActionListener {
 
-    private final int WIDTH = 1000;
+    private final int WIDTH = 700;
     private final int HEIGHT = 950;
     private ImagePanel imagePanel;
     private JTextPane textArea;

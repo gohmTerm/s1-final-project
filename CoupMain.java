@@ -12,10 +12,14 @@ public class CoupMain {
         this.waitABeat(1000);
         while(c.end() != true){
             c.SetMSG("You have " + c.Pcoins + " coins");
-            c.SetMSG("Your hand is: " + c.Phand.get(0) + " " + c.Phand.get(1));
+            if(c.Phand.size()==2)
+                c.SetMSG("Your hand is: " + c.Phand.get(0) + " " + c.Phand.get(1));
+            else
+                c.SetMSG("Your hand is: " + c.Phand.get(0));
             OnlyOne = 0;
             if(c.PTurn == true){
                 int choice = c.showChoiceDialog7("What do you choose?", "Income", "Foreign Aid", "Coup", "Duke", "Assassin", "Ambassador", "Captain");
+                this.waitABeat(1000);
                 if(choice == 0){
                     c.SetMSG("You gain 1 coin.");
                 }else if(choice == 1){
@@ -172,8 +176,12 @@ public class CoupMain {
             }else{
                 int x = c.r.nextInt(7);
                 c.SetMSG("You have " + c.Pcoins + " coins");
-                c.SetMSG("Your hand is: " + c.Phand.get(0) + " " + c.Phand.get(1));
+                if(c.Phand.size()==2)
+                    c.SetMSG("Your hand is: " + c.Phand.get(0) + " " + c.Phand.get(1));
+                else
+                    c.SetMSG("Your hand is: " + c.Phand.get(0));
                 c.SetMSG("Your opponent has " + c.CPUcoins + " coins");
+                this.waitABeat(1000);
                 if(x==0){
                     c.income();
                 }else if(x==1){
