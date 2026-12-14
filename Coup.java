@@ -89,11 +89,11 @@ public class Coup{
         int c = r.nextInt(2);
         if(PTurn){
             Pcoins = Pcoins - 7;
-            CallFail();
+            OppPunish();
         }
         else{
             CPUcoins = CPUcoins - 2;
-            CallFail();
+            OppPunish();
         }
         }
             
@@ -192,7 +192,7 @@ public class Coup{
         return false;            
     }            
 
-    public void BluffFail(){
+    public void SelfPunish(){
         int c = r.nextInt(2);
         if(PTurn){
             draw.add(Phand.get(c));
@@ -203,7 +203,7 @@ public class Coup{
         }
     }
 
-    public void CallFail(){
+    public void OppPunish(){
         int c = r.nextInt(2);
         if(PTurn){
             draw.add(CPUhand.get(c));
@@ -255,7 +255,7 @@ public class Coup{
         Coup p = new Coup();
         System.out.println(p.PTurn);
         //p. = false;
-        p.CallFail();
+        p.OppPunish();
         System.out.println(p.Phand);
         System.out.println(p.CPUcoins);
         System.out.println(p.CPUhand);
